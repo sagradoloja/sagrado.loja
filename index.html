@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sagrado — Artigos Religiosos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #c9976a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 44px 18px 60px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .lt-header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .lt-logo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      font-weight: 600;
+      letter-spacing: 10px;
+      color: #fff;
+      display: block;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .lt-logo-line {
+      width: 100%;
+      height: 1.5px;
+      background: rgba(255,255,255,0.7);
+      margin: 8px 0 10px;
+      display: block;
+    }
+
+    .lt-logo-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 5px;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .lt-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .lt-card {
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      position: relative;
+      height: 130px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .lt-card:hover { transform: scale(1.02); box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
+    .lt-card:active { transform: scale(0.98); }
+
+    .lt-card-1 { background: #d4a97a; animation-delay: 0.1s; }
+    .lt-card-2 { background: #c8935f; animation-delay: 0.2s; }
+    .lt-card-3 { background: #a0714a; animation-delay: 0.3s; }
+
+    .lt-card-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+    }
+
+    .lt-card-text { flex: 1; z-index: 2; }
+
+    .lt-card-eyebrow {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .lt-card-title-serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 600;
+      font-style: italic;
+      color: #fff;
+      line-height: 1;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .lt-card-cta {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .lt-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 16px;
+      z-index: 2;
+    }
+
+    .lt-icon-insta  { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .lt-icon-whats  { background: #25D366; }
+    .lt-icon-tiktok { background: #010101; }
+
+    .lt-card-deco {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 130px;
+      font-style: italic;
+      color: rgba(255,255,255,0.07);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .lt-footer {
+      margin-top: 32px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      animation: fadeUp 0.5s ease both 0.5s;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .lt-logo-title { font-size: 42px; letter-spacing: 7px; }
+      .lt-card { height: 115px; }
+      .lt-card-title-serif { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="lt-header">
+    <span class="lt-logo-title">Sagrado</span>
+    <span class="lt-logo-line"></span>
+    <span class="lt-logo-sub">Artigos Religiosos</span>
+  </header>
+
+  <div class="lt-cards">
+
+    <a class="lt-card lt-card-1" href="https://instagram.com/sagrado.loja" target="_blank" rel="noopener">
+      <div class="lt-card-deco">IG</div>
+      <div class="lt-card-inner">
+        <div class="lt-card-text">
+          <span class="lt-card-eyebrow">me acompanhe no</span>
+          <span class="lt-card-title-serif">Instagram</span>
+          <span class="lt-card-cta">clique aqui</span>
+        </div>
+        <div class="lt-card-icon lt-icon-insta">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="white" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <a class="lt-card lt-card-2" href="https://wa.me/5583988639601" target="_blank" rel="noopener">
+      <div class="lt-card-deco">WA</div>
+      <div class="lt-card-inner">
+        <div class="lt-card-text">
+          <span class="lt-card-eyebrow">fale conosco pelo</span>
+          <span class="lt-card-title-serif">WhatsApp</span>
+          <span class="lt-card-cta">clique aqui</span>
+        </div>
+        <div class="lt-card-icon lt-icon-whats">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm4.93 14.07c-.2.56-1.17 1.07-1.62 1.14-.44.07-.99.1-1.6-.1-.37-.12-.84-.28-1.44-.54-2.52-1.08-4.16-3.62-4.29-3.79-.13-.17-1.05-1.39-1.05-2.65s.67-1.88.9-2.13c.24-.26.52-.32.69-.32.17 0 .35.002.5.01.16.008.37-.06.58.44.21.5.72 1.76.78 1.89.06.13.1.28.02.45-.08.17-.12.28-.24.43-.12.15-.25.33-.36.44-.12.12-.24.25-.1.49.14.24.6.99 1.3 1.6.89.79 1.64 1.03 1.88 1.15.24.12.38.1.52-.06.14-.16.58-.67.73-.9.16-.24.31-.2.52-.12.21.08 1.32.62 1.55.73.23.11.38.17.44.27.06.1.06.57-.14 1.13z"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <a class="lt-card lt-card-3" href="https://tiktok.com/@sagrado.lojaa" target="_blank" rel="noopener">
+      <div class="lt-card-deco">TK</div>
+      <div class="lt-card-inner">
+        <div class="lt-card-text">
+          <span class="lt-card-eyebrow">me siga no</span>
+          <span class="lt-card-title-serif">TikTok</span>
+          <span class="lt-card-cta">clique aqui</span>
+        </div>
+        <div class="lt-card-icon lt-icon-tiktok">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer class="lt-footer">Sagrado &mdash; Artigos Religiosos</footer>
+
+</body>
+</html>
